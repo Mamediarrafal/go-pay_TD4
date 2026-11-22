@@ -24,6 +24,8 @@ class WalletIn(BaseModel):
     nom: str = Field(min_length=2, max_length=100)
     telephone: Telephone
     type: Literal["client", "marchand"] = "client"
+    # ajout de la région dans WalletIn (reçue du client)
+    region: str = Field(default="Dakar", min_length=2, max_length=50)
 
     @field_validator("telephone", mode="before")
     @classmethod
@@ -40,6 +42,7 @@ class WalletOut(BaseModel):
     type: str
     solde: Decimal
     cree_le: datetime
+    region: str  # ajout de la région dans WalletOut (renvoyée au client)
 
 
 class DepotIn(BaseModel):

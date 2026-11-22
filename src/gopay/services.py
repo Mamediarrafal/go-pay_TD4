@@ -37,10 +37,12 @@ class GoPayService:
         self.repo = repo
 
     # ----- Wallets -----
-    def ouvrir_wallet(self, nom: str, telephone: str, type_: str) -> Wallet:
+       # ajout du paramètre region dans ouvrir_wallet
+    def ouvrir_wallet(self, nom: str, telephone: str, type_: str, region: str = "Dakar") -> Wallet:
         if self.repo.wallet_par_telephone(telephone) is not None:
             raise TelephoneDejaUtilise(f"Le numéro {telephone} a déjà un wallet.")
-        return self.repo.creer_wallet(nom, telephone, type_)
+        # la région est transmise au repository
+        return self.repo.creer_wallet(nom, telephone, type_, region)
 
     def lire_wallet(self, wallet_id: int) -> Wallet:
         wallet = self.repo.wallet(wallet_id)

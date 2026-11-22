@@ -15,6 +15,8 @@ class Wallet:
     nom: str
     telephone: str
     type: str  # "client" ou "marchand"
+    # Région du wallet, utilisée par GraphQL et FraudCheck ("Dakar" par défaut)
+    region: str = "Dakar"
     solde: Decimal = Decimal("0")
     cree_le: datetime = field(default_factory=maintenant)
 
