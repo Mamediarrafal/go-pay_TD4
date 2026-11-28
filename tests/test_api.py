@@ -28,9 +28,9 @@ from gopay.idempotence import StockIdempotence
 from gopay.main import app
 from gopay.models import Utilisateur
 from gopay.repository import MemoireRepository
+from gopay.securite import DUREE_ACCESS, creer_jeton
 from gopay.services import GoPayService, calculer_frais
 from gopay.webhooks import signer, verifier
-from gopay.securite import DUREE_ACCESS, creer_jeton
 
 TEL_AWA = "+221770000001"
 TEL_MODOU = "+221780000002"

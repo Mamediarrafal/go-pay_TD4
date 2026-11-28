@@ -70,6 +70,7 @@ class GoPayService:
         if wallet is None:
             raise RessourceIntrouvable(f"Aucun wallet avec l'identifiant {wallet_id}.")
         return wallet
+
     def deposer(self, wallet_id: int, montant: Decimal) -> Transaction:
         wallet = self.lire_wallet(wallet_id)
         with self.repo.verrous(wallet.id):  # R10

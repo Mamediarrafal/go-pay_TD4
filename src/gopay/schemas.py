@@ -156,7 +156,6 @@ class JetonsOut(BaseModel):
     token_type: Literal["bearer"] = "bearer"
 
 
-
 class UtilisateurIn(BaseModel):
     model_config = ConfigDict(extra="forbid")  # un champ inconnu donne 422 : pas de mass assignment
 
@@ -164,10 +163,12 @@ class UtilisateurIn(BaseModel):
     mot_de_passe: str = Field(min_length=12, max_length=128)
     role: Literal["agent", "analyste", "admin"]
 
+
 class RefreshIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     refresh_token: str
+
 
 class UtilisateurOut(BaseModel):
     """Ce que l'API montre d'un compte : jamais l'empreinte du mot de passe."""

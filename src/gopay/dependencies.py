@@ -6,6 +6,7 @@ from typing import Annotated, Any
 
 from fastapi import Depends, Header
 from fastapi.security import OAuth2PasswordBearer
+
 from gopay.change import ClientChange
 from gopay.errors import AccesRefuse, NonAuthentifie
 from gopay.fraude.client import ClientFraude

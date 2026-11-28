@@ -29,6 +29,11 @@ def se_connecter(
     return JetonsOut.model_validate(emettre_paire(repo, utilisateur))
 
 
+@router.post("/auth/refresh")
+def renouveler_jetons(data: RefreshIn, repo: Repo) -> JetonsOut:
+    return JetonsOut.model_validate(renouveler(repo, data.refresh_token))
+
+
 @router.post("/auth/logout", status_code=204)
 def se_deconnecter(jeton: JetonCourant, repo: Repo) -> None:
     revoquer_access(repo, jeton[1])
