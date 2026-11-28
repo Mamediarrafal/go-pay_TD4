@@ -15,7 +15,6 @@ from gopay.repository import MemoireRepository
 from gopay.securite import creer_comptes_demo, decoder
 from gopay.services import AntiFraude, GoPayService
 from gopay.webhooks import EnvoyeurWebhooks
-from gopay.errors import AccesRefuse
 
 _repo = MemoireRepository(latence=0.005)  # 5 ms, comme une vraie base de données
 _idempotence = StockIdempotence()
@@ -99,8 +98,11 @@ Admin = Annotated[Utilisateur, Depends(exiger_role("admin"))]
 
 
 def wallet_courant(service: Service, utilisateur: AgentOuAdmin, x_wallet_id: Annotated[int, Header()]) -> Wallet:
-    """Le wallet du client servi au guichet, lu dans l'en-tête X-Wallet-Id."""
-    return service.lire_wallet(x_wallet_id)
+    """Le wallet du client servi au guichet, lu dans l'en-tête X-Wallet-Id.
+
+    TD4 : il doit appartenir à l'agent connecté (sinon 404), comme pour GET /v1/wallets/{id}.
+    """
+    return service.lire_wallet_pour(utilisateur, x_wallet_id)
 
 
 WalletCourant = Annotated[Wallet, Depends(wallet_courant)]
