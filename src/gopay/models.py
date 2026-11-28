@@ -18,6 +18,7 @@ class Wallet:
     # Région du wallet, utilisée par GraphQL et FraudCheck ("Dakar" par défaut)
     region: str = "Dakar"
     solde: Decimal = Decimal("0")
+    agent_id: int | None = None  # TD4 : l'agent qui a ouvert le wallet
     cree_le: datetime = field(default_factory=maintenant)
 
 
@@ -43,3 +44,15 @@ class Transaction:
     solde_apres: Decimal
     reference: str | None = None
     cree_le: datetime = field(default_factory=maintenant)
+
+
+@dataclass
+class Utilisateur:
+    """Un compte qui se connecte à l'API (TD4). Ce n'est pas un client de Go Pay."""
+
+    id: int
+    login: str
+    empreinte: str  # empreinte Argon2 du mot de passe, jamais le mot de passe
+    role: str  # "agent", "analyste" ou "admin"
+    actif: bool = True
+    version_jeton: int = 0  # incrémentée pour révoquer d'un coup tous les jetons du compte

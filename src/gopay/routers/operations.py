@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 
 from fastapi import APIRouter, BackgroundTasks
 
-from gopay.dependencies import Change, CleIdempotence, Envoyeur, Idempotence, Service, WalletCourant
+from gopay.dependencies import AgentOuAdmin, Change, CleIdempotence, Envoyeur, Idempotence, Service, WalletCourant
 from gopay.schemas import (
     PaiementIn,
     RetraitIn,
@@ -63,7 +63,7 @@ def creer_transfert_diaspora(
 
 
 @router.post("/retraits", status_code=201)
-def retirer(data: RetraitIn, service: Service) -> RetraitOut:
+def retirer(data: RetraitIn, service: Service, agent: AgentOuAdmin) -> RetraitOut:
     transfert = service.retirer(data.code_retrait, data.beneficiaire_tel)
     return RetraitOut(transfert_id=transfert.id, montant=transfert.montant, statut="retire")
 

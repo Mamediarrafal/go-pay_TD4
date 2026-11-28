@@ -16,7 +16,6 @@ class Entree:
     empreinte: str
     reponse: dict[str, Any] | None = None  # None : traitement en cours
 
-
 class StockIdempotence:
     def __init__(self) -> None:
         self._entrees: dict[str, Entree] = {}
