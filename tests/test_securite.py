@@ -11,6 +11,7 @@ from gopay.main import app
 from gopay.repository import MemoireRepository
 from gopay.securite import COMPTES_DEMO, hacher
 from tests.test_api import TEL_AWA, TEL_MODOU, FauxAntiFraude
+from gopay.securite import COMPTES_DEMO, hacher, limiteur
 
 MDP = "mot-de-passe-de-test"
 EMPREINTE = hacher(MDP)  # calculée une seule fois : Argon2 est lent exprès
@@ -30,6 +31,7 @@ def client(repo: MemoireRepository) -> Iterator[TestClient]:
     app.dependency_overrides[get_repository] = lambda: repo
     app.dependency_overrides[get_idempotence] = lambda: idem
     app.dependency_overrides[get_antifraude] = lambda: FauxAntiFraude()
+    limiteur.reset()  # chaque test repart avec un compteur de débit vide
     yield TestClient(app)
     app.dependency_overrides.clear()
 
