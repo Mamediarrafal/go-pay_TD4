@@ -15,6 +15,7 @@ class MemoireRepository:
         self.wallets: dict[int, Wallet] = {}
         self.transferts: dict[int, Transfert] = {}
         self.transactions: dict[int, Transaction] = {}
+        self.webhooks: dict[int, tuple[str, str]] = {}  # marchand_id → (url, secret)
         self._compteurs = {"wallet": 0, "transfert": 0, "transaction": 0}
         self._latence = latence  # simule le temps de réponse d'une vraie base de données
         self._verrous: dict[int, threading.Lock] = {}
@@ -43,7 +44,7 @@ class MemoireRepository:
         return solde
 
     # ----- Wallets -----
-        # ajout du paramètre region dans creer_wallet
+    # ajout du paramètre region dans creer_wallet
     def creer_wallet(self, nom: str, telephone: str, type_: str, region: str = "Dakar") -> Wallet:
         # la région est transmise au Wallet créé
         wallet = Wallet(id=self._prochain_id("wallet"), nom=nom, telephone=telephone, type=type_, region=region)
